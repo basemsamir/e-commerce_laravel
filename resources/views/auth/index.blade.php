@@ -58,6 +58,7 @@
 				  <input type="password" name="password" placeholder="Password" required=" ">
 					<input type="hidden" name="login" value="">
 				  <input type="submit" value="Login">
+				  <p style="margin-top:15px;text-align:center"><a href="{{ route('password.request') }}">Forgot your password?</a></p>
 				</form>
 		  </div>
 			@elseif(old('login') || 1==1)
@@ -73,6 +74,7 @@
 				  <input type="password" name="password" placeholder="Password" required=" ">
 					<input type="hidden" name="login" value="">
 				  <input type="submit" value="Login">
+				  <p style="margin-top:15px;text-align:center"><a href="{{ route('password.request') }}">Forgot your password?</a></p>
 				</form>
 		  </div>
 			<div class="form">
