@@ -1,16 +1,17 @@
 <?php
 
-use Illuminate\Database\Seeder;
+namespace Database\Seeders;
+
 use App\HotProduct;
+use Carbon\Carbon;
+use Illuminate\Database\Seeder;
 
 class HotProductsTableSeeder extends Seeder
 {
     /**
      * Run the database seeds.
-     *
-     * @return void
      */
-    public function run()
+    public function run(): void
     {
         //
         HotProduct::truncate();
@@ -18,7 +19,7 @@ class HotProductsTableSeeder extends Seeder
         for ($i=1; $i <= 40; $i=$i+10) {
           HotProduct::create( [
             'product_id' => $i,
-            'created_at' => \Carbon\Carbon::now(),
+            'created_at' => Carbon::now(),
           ] );
         }
 

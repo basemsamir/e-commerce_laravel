@@ -1,18 +1,17 @@
 <?php
 
-use Illuminate\Database\Seeder;
+namespace Database\Seeders;
 
 use App\Category;
 use Carbon\Carbon;
+use Illuminate\Database\Seeder;
 
 class CategoriesTableSeeder extends Seeder
 {
     /**
      * Run the database seeds.
-     *
-     * @return void
      */
-    public function run()
+    public function run(): void
     {
         //
         Category::truncate();
