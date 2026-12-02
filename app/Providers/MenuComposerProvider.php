@@ -2,33 +2,26 @@
 
 namespace App\Providers;
 
-use Illuminate\Support\ServiceProvider;
+use App\Http\ViewComposers\MenuComposer;
 use Illuminate\Support\Facades\View;
-
+use Illuminate\Support\ServiceProvider;
 
 class MenuComposerProvider extends ServiceProvider
 {
     /**
-     * Bootstrap the application services.
-     *
-     * @return void
+     * Register the application services.
      */
-    public function boot()
+    public function register(): void
     {
         //
-        // Using class based composers...
-        View::composer(
-            'layouts.master', 'App\Http\ViewComposers\MenuComposer'
-        );
     }
 
     /**
-     * Register the application services.
-     *
-     * @return void
+     * Bootstrap the application services.
      */
-    public function register()
+    public function boot(): void
     {
-        //
+        // Using class based composers...
+        View::composer('layouts.master', MenuComposer::class);
     }
 }

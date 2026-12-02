@@ -23,6 +23,8 @@ class SendMailRequest extends FormRequest
      */
     public function rules()
     {
-      
+        return [
+            //
+        ];
     }
 }

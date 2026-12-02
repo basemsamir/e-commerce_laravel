@@ -8,25 +8,21 @@ use Laravel\Dusk\DuskServiceProvider;
 class AppServiceProvider extends ServiceProvider
 {
     /**
-     * Bootstrap any application services.
-     *
-     * @return void
+     * Register any application services.
      */
-    public function boot()
+    public function register(): void
     {
-        //
+        // Dusk is a dev dependency, so only register it where it is installed.
+        if ($this->app->environment('local', 'testing', 'staging') && class_exists(DuskServiceProvider::class)) {
+            $this->app->register(DuskServiceProvider::class);
+        }
     }
 
     /**
-     * Register any application services.
-     *
-     * @return void
+     * Bootstrap any application services.
      */
-    public function register()
+    public function boot(): void
     {
         //
-        if($this->app->environment('local','testing','staging')){
-          $this->app->register( DuskServiceProvider::class );
-        }
     }
 }
