@@ -11,9 +11,9 @@ class CategoryRepository
 
   public function getCategoryWithProducts($category_id)
   {
+      // Throws ModelNotFoundException, which Laravel turns into a 404 page.
       return Category::with('parentcategory','products')
-                   ->where('id',$category_id)
-                   ->first();
+                   ->findOrFail($category_id);
   }
   public function getSubCategories($number_of_rows=0)
   {

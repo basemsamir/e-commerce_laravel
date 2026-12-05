@@ -47,23 +47,14 @@
           <h4>${!! $product->discount_price !!} <span>$ {!! $product->original_price !!}</span></h4>
         </div>
         <div class="snipcart-details agileinfo_single_right_details">
-          <form action="#" method="post">
-            <fieldset>
-              <input type="hidden" name="cmd" value="_cart">
-              <input type="hidden" name="add" value="1">
-              <input type="hidden" name="business" value=" ">
-              <input type="hidden" name="item_name" value="pulao basmati rice">
-              <input type="hidden" name="amount" value="21.00">
-              <input type="hidden" name="discount_amount" value="1.00">
-              <input type="hidden" name="currency_code" value="USD">
-              <input type="hidden" name="return" value=" ">
-              <input type="hidden" name="cancel_return" value=" ">
-              <input type="submit" name="submit" value="Add to cart" class="button">
-            </fieldset>
-          </form>
+          @include('products.form')
         </div>
       </div>
     </div>
     <div class="clearfix"> </div>
   </div>
+@stop
+
+@section('javascript')
+@include('products.cart-script')
 @stop

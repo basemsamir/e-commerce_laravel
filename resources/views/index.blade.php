@@ -100,26 +100,7 @@
                     <h4>{!! $hot_product->product->discount_price !!} <span>${!! $hot_product->product->original_price !!}</span></h4>
                   </div>
                   <div class="snipcart-details top_brand_home_details">
-                    <form  method="post" onsubmit="sendItemData(event);">
-                      <fieldset>
-                        {!! csrf_field(); !!}
-                        <input type="hidden" name="cmd" value="_cart" />
-                        @if(Auth::user())
-                          <input type="hidden" name="user_token" value="{{ Auth::user()->api_token }}">
-                        @endif
-                        <input type="hidden" name="add" value="1" />
-                        <input type="hidden" name="business" value=" " />
-                        <input type="hidden" name="item_id" value="{{$hot_product->product->id}}" />
-                        <input type="hidden" name="item_name" value="{{$hot_product->product->title}}" />
-                        <input type="hidden" name="amount" value="{{$hot_product->product->in_stock}}" />
-                        <input type="hidden" name="discount_amount" value="{{$hot_product->product->original_price-$hot_product->product->discount_price}}" />
-                        <input type="hidden" name="currency_code" value="USD" />
-                        <input type="hidden" name="return" value=" " />
-                        <input type="hidden" name="cancel_return" value=" " />
-                        <input type="submit" name="submit" value="Add to cart" class="button" />
-                      </fieldset>
-
-                    </form>
+                    @include('products.form', ['product' => $hot_product->product])
 
                   </div>
                 </div>
@@ -209,23 +190,5 @@
 @stop
 
 @section('javascript')
-<script>
-
-function sendItemData(event){
-  event.preventDefault();
-  $.ajax({
-    url: '{{ route("api.cart.add") }}',
-    type: 'POST',
-    data: $(event.target).serialize(),
-    success:function(response){
-      alert(response.message);
-    },
-    error:function(error){
-      alert(error.responseJSON.error);
-      console.log(error);
-    }
-  });
-
-}
-</script>
+@include('products.cart-script')
 @stop

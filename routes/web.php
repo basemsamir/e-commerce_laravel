@@ -32,6 +32,6 @@ Route::auth();
 
 Route::resource('product', ProductController::class);
 Route::post('/', [ProductController::class, 'search_product'])->name('home.searchProduct');
-Route::get('cart', [CartController::class, 'index'])->name('cart.index');
+Route::get('cart', [CartController::class, 'index'])->name('cart.index')->middleware('auth');
 // Route::get('cart/add/{product_id}', [CartController::class, 'add'])->name('cart.add');
 Route::get('cart/show', [CartController::class, 'show'])->name('cart.show');

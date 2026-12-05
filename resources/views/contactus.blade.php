@@ -38,6 +38,13 @@
 							<p>{{ session()->get('success') }}</p>
 						</div>
 					@endif
+					@if($errors->any())
+						<div class="alert alert-danger">
+							@foreach($errors->all() as $error)
+								<p>{{ $error }}</p>
+							@endforeach
+						</div>
+					@endif
 					<form action="{{ route('home.contactus') }}" method="post">
 						{!! csrf_field(); !!}
 						<div class="col-md-6 wthree_contact_left_grid">
