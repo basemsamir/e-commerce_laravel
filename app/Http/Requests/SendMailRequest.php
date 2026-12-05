@@ -24,7 +24,11 @@ class SendMailRequest extends FormRequest
     public function rules()
     {
         return [
-            //
+            'Name' => 'required|string|max:100',
+            'Email' => 'required|email|max:255',
+            'Telephone' => 'required|string|max:30',
+            'Subject' => 'required|string|max:150',
+            'Message' => 'required|string|max:5000',
         ];
     }
 }

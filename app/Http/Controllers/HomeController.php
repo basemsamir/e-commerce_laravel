@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Http\Requests\RegisterRequest;
+use App\Http\Requests\SendMailRequest;
 use App\HotProduct;
 use App\TopProduct;
 use App\Category;
@@ -75,11 +75,9 @@ class HomeController extends Controller
     }
 
     // send mail
-    public function send_mail()
+    public function send_mail(SendMailRequest $request)
     {
-      $data = request()->all();
-      $user = auth()->user();
-      Mail::to('site@site.com')->send(new Customer($data));
+      Mail::to('site@site.com')->send(new Customer($request->validated()));
       return redirect()->back()->with(['success'=>'The Mail is sent!']);
     }
 }

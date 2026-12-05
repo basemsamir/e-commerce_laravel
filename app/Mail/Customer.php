@@ -33,8 +33,11 @@ class Customer extends Mailable
      */
     public function envelope(): Envelope
     {
+        // Send from the site's own address (MAIL_FROM_ADDRESS); mail servers reject
+        // or flag messages "from" a visitor's domain. Replies go to the visitor.
         return new Envelope(
-            from: new Address($this->data['Email']),
+            replyTo: [new Address($this->data['Email'], $this->data['Name'])],
+            subject: 'Contact form: '.$this->data['Subject'],
         );
     }
 
