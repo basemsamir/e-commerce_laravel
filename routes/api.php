@@ -19,5 +19,8 @@ Route::middleware('auth:api')->get('/user', function (Request $request) {
     return $request->user();
 });
 
-Route::post('/cart/add', [CartController::class, 'store_item'])->name('api.cart.add');
-Route::delete('/cart/delete', [CartController::class, 'delete_item'])->name('api.cart.delete');
+// The pages send the user's api_token in a "user_token" field (see config/auth.php).
+Route::middleware('auth:api')->group(function () {
+    Route::post('/cart/add', [CartController::class, 'store_item'])->name('api.cart.add');
+    Route::delete('/cart/delete', [CartController::class, 'delete_item'])->name('api.cart.delete');
+});

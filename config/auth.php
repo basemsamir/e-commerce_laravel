@@ -44,6 +44,9 @@ return [
         'api' => [
             'driver' => 'token',
             'provider' => 'users',
+            // The cart forms post the token as "user_token".
+            'input_key' => 'user_token',
+            'storage_key' => 'api_token',
         ],
     ],
 

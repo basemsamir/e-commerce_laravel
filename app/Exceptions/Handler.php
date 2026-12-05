@@ -38,9 +38,13 @@ class Handler extends ExceptionHandler
     protected function unauthenticated($request, AuthenticationException $exception)
     {
         if ($this->shouldReturnJson($request, $exception)) {
-            return response()->json(['error' => 'Unauthenticated.'], 401);
+            // "message" and "error" are both read by the cart scripts.
+            $message = 'Please signup or login!';
+
+            return response()->json(['success' => 'false', 'message' => $message, 'error' => $message], 401);
         }
 
-        return redirect()->guest(route('login'));
+        // The site's sign-in page is /auth (there is no separate /login view).
+        return redirect()->guest(route('home.auth'));
     }
 }
