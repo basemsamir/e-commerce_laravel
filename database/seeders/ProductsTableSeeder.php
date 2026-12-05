@@ -16,21 +16,76 @@ class ProductsTableSeeder extends Seeder
     private const PRODUCTS_PER_CATEGORY = 4;
 
     /**
-     * Product images from public/images that match each category (by category name).
-     * A category's products take these in order, starting again if there are more products.
+     * Sample products for each category (by category name): a name and a matching
+     * product image from public/images.
      */
-    private const CATEGORY_IMAGES = [
-      'branded foods'  => [ '1.png', '3.png', '5.png', '6.png' ],
-      'households'     => [ '17.png', '18.png', '19.png', '20.png' ],
-      'vegetables'     => [ '9.png', '12.png', '30.png', '31.png' ],
-      'fruits'         => [ '10.png', '11.png', '29.png', '36.png' ],
-      'kitchen'        => [ '21.png', '22.png', '23.png', '24.png' ],
-      'soft drinks'    => [ '2.png', '15.png', '16.png', '49.png' ],
-      'juices'         => [ '13.png', '14.png', '52.png', '50.png' ],
-      'pet food'       => [ '4.png', '26.png', '27.png', '28.png' ],
-      'frozen snacks'  => [ '66.png', '75.png', '65.png', '70.png' ],
-      'frozen nonveg'  => [ '64.png', '71.png', '73.png', '74.png' ],
-      'bread & bakery' => [ '41.png', '43.png', '44.png', '47.png' ],
+    private const CATEGORY_PRODUCTS = [
+      'branded foods'  => [
+        [ 'Fortune Sunflower Oil', '1.png' ],
+        [ 'India Gate Basmati Rice', '3.png' ],
+        [ 'Knorr Manchow Cup Soup', '5.png' ],
+        [ "Ching's Manchurian Mix", '6.png' ],
+      ],
+      'households'     => [
+        [ 'Vim Dishwash Liquid', '17.png' ],
+        [ 'Vim Dishwash Bar', '18.png' ],
+        [ 'Odonil Room Freshener', '19.png' ],
+        [ 'Domex Toilet Cleaner', '20.png' ],
+      ],
+      'vegetables'     => [
+        [ 'Fresh Spinach', '9.png' ],
+        [ 'Broccoli', '12.png' ],
+        [ 'Cauliflower', '30.png' ],
+        [ 'Eggplant', '31.png' ],
+      ],
+      'fruits'         => [
+        [ 'Mangoes', '10.png' ],
+        [ 'Red Apples', '11.png' ],
+        [ 'Bananas', '29.png' ],
+        [ 'Strawberries', '36.png' ],
+      ],
+      'kitchen'        => [
+        [ 'Princeware Fridge Containers', '21.png' ],
+        [ 'Plastic Storage Bowl', '22.png' ],
+        [ 'Stainless Steel Saucepan', '23.png' ],
+        [ 'Stainless Steel Storage Tin', '24.png' ],
+      ],
+      'soft drinks'    => [
+        [ 'Pepsi 2 L Bottle', '2.png' ],
+        [ 'Coca-Cola Zero Can', '15.png' ],
+        [ 'Sprite 2 L Bottle', '16.png' ],
+        [ 'Mirinda Orange Can', '49.png' ],
+      ],
+      'juices'         => [
+        [ 'Tropicana Mixed Fruit Juice', '13.png' ],
+        [ 'Sunsweet Prune Juice', '14.png' ],
+        [ 'Ceres Orange Juice', '52.png' ],
+        [ 'Paper Boat Aamras', '50.png' ],
+      ],
+      'pet food'       => [
+        [ 'Royal Canin Junior', '4.png' ],
+        [ 'Pedigree Puppy Food', '26.png' ],
+        [ 'Whiskas Cat Food', '27.png' ],
+        [ 'Pedigree Adult Chicken', '28.png' ],
+      ],
+      'frozen snacks'  => [
+        [ 'Yummiez Lasooni Tikki', '66.png' ],
+        [ 'McCain Veggie Fingers', '75.png' ],
+        [ 'Sumeru Green Peas', '65.png' ],
+        [ 'Frozen Sweet Corn', '70.png' ],
+      ],
+      'frozen nonveg'  => [
+        [ 'Yummiez Pepper Salami', '64.png' ],
+        [ "Venky's Chicken Nuggets", '71.png' ],
+        [ 'IFB Fish Fingers', '73.png' ],
+        [ 'Chicken Fingers', '74.png' ],
+      ],
+      'bread & bakery' => [
+        [ 'Sliced Bread', '41.png' ],
+        [ 'Bread Buns', '43.png' ],
+        [ 'Fresho Baguette', '44.png' ],
+        [ 'Sesame Bagels', '47.png' ],
+      ],
     ];
 
     /**
@@ -59,17 +114,20 @@ class ProductsTableSeeder extends Seeder
           ->get();
 
         foreach ( $categories as $category ) {
-          $images = self::CATEGORY_IMAGES[ $category->name ] ?? [ self::DEFAULT_IMAGE ];
+          $products = self::CATEGORY_PRODUCTS[ $category->name ] ?? [];
 
           for ( $i = 1; $i <= self::PRODUCTS_PER_CATEGORY; $i++ ) {
+            // A category with no sample list gets a generic name and the default image.
+            [ $title, $image ] = $products[ $i - 1 ]
+              ?? [ 'Product for ' . $category->name . ( $i > 1 ? ' ' . $i : '' ), self::DEFAULT_IMAGE ];
+
             $actual_price    = rand( 15, 100 );
             $discount_factor = ( 10 / 100 ) * $actual_price; // 10% of actual price
             $discount_price  = $actual_price - $discount_factor;
 
             DB::table( 'products' )->insert( [
-              'title'          => 'Product for ' . $category->name . ( $i > 1 ? ' ' . $i : '' ),
-              // The views show the image with asset("images/...").
-              'image'          => $images[ ( $i - 1 ) % count( $images ) ],
+              'title'          => $title,
+              'image'          => $image, // shown with asset("images/...")
               'category_id'    => $category->id,
               'original_price' => $actual_price,
               'discount_price' => $discount_price,
