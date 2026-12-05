@@ -1,4 +1,5 @@
-
+{{-- Sends the "Add to cart" forms (products.form) to the cart API. --}}
+<script>
 function sendItemData(event){
   event.preventDefault();
   $.ajax({
@@ -9,9 +10,9 @@ function sendItemData(event){
       alert(response.message);
     },
     error:function(error){
-      alert(error.responseJSON.error);
+      alert(error.responseJSON ? (error.responseJSON.message || error.responseJSON.error) : 'Something went wrong, please try again.');
       console.log(error);
     }
   });
-
 }
+</script>
