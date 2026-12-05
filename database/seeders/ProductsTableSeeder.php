@@ -16,6 +16,29 @@ class ProductsTableSeeder extends Seeder
     private const PRODUCTS_PER_CATEGORY = 4;
 
     /**
+     * Product images from public/images that match each category (by category name).
+     * A category's products take these in order, starting again if there are more products.
+     */
+    private const CATEGORY_IMAGES = [
+      'branded foods'  => [ '1.png', '3.png', '5.png', '6.png' ],
+      'households'     => [ '17.png', '18.png', '19.png', '20.png' ],
+      'vegetables'     => [ '9.png', '12.png', '30.png', '31.png' ],
+      'fruits'         => [ '10.png', '11.png', '29.png', '36.png' ],
+      'kitchen'        => [ '21.png', '22.png', '23.png', '24.png' ],
+      'soft drinks'    => [ '2.png', '15.png', '16.png', '49.png' ],
+      'juices'         => [ '13.png', '14.png', '52.png', '50.png' ],
+      'pet food'       => [ '4.png', '26.png', '27.png', '28.png' ],
+      'frozen snacks'  => [ '66.png', '75.png', '65.png', '70.png' ],
+      'frozen nonveg'  => [ '64.png', '71.png', '73.png', '74.png' ],
+      'bread & bakery' => [ '41.png', '43.png', '44.png', '47.png' ],
+    ];
+
+    /**
+     * Used for a category that has no entry above.
+     */
+    private const DEFAULT_IMAGE = '1.png';
+
+    /**
      * Run the database seeds.
      *
      * Products are inserted under the child (sub) categories. A main category
@@ -36,6 +59,8 @@ class ProductsTableSeeder extends Seeder
           ->get();
 
         foreach ( $categories as $category ) {
+          $images = self::CATEGORY_IMAGES[ $category->name ] ?? [ self::DEFAULT_IMAGE ];
+
           for ( $i = 1; $i <= self::PRODUCTS_PER_CATEGORY; $i++ ) {
             $actual_price    = rand( 15, 100 );
             $discount_factor = ( 10 / 100 ) * $actual_price; // 10% of actual price
@@ -43,7 +68,8 @@ class ProductsTableSeeder extends Seeder
 
             DB::table( 'products' )->insert( [
               'title'          => 'Product for ' . $category->name . ( $i > 1 ? ' ' . $i : '' ),
-              'image'          => 'http://via.placeholder.com/600x400',
+              // The views show the image with asset("images/...").
+              'image'          => $images[ ( $i - 1 ) % count( $images ) ],
               'category_id'    => $category->id,
               'original_price' => $actual_price,
               'discount_price' => $discount_price,
