@@ -54,7 +54,7 @@
 					@if($errors->has('name') || $errors->has('password'))
 						<span style="color:red">* {{$errors->first('name')}}</span>
 					@endif
-				  <input type="text" name="name" placeholder="Username" required=" ">
+				  <input type="text" name="name" placeholder="Username or Email" value="{{ old('name') }}" required=" ">
 				  <input type="password" name="password" placeholder="Password" required=" ">
 					<input type="hidden" name="login" value="">
 				  <input type="submit" value="Login">
@@ -70,7 +70,7 @@
 					@if($errors->has('name') || $errors->has('password'))
 						<span style="color:red">* {{$errors->first('name')}}</span>
 					@endif
-				  <input type="text" name="name" placeholder="Username" required=" ">
+				  <input type="text" name="name" placeholder="Username or Email" value="{{ old('name') }}" required=" ">
 				  <input type="password" name="password" placeholder="Password" required=" ">
 					<input type="hidden" name="login" value="">
 				  <input type="submit" value="Login">
