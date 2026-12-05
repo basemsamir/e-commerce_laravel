@@ -4,32 +4,47 @@ namespace App\Mail;
 
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
+use Illuminate\Mail\Mailables\Address;
+use Illuminate\Mail\Mailables\Content;
+use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Queue\SerializesModels;
-use Illuminate\Contracts\Queue\ShouldQueue;
 
 class Customer extends Mailable
 {
     use Queueable, SerializesModels;
 
     /**
-     * Create a new message instance.
+     * The submitted contact form data.
      *
-     * @return void
+     * @var array
      */
     public $data;
+
+    /**
+     * Create a new message instance.
+     */
     public function __construct($data)
     {
-        //
-        $this->data=$data;
+        $this->data = $data;
     }
 
     /**
-     * Build the message.
-     *
-     * @return $this
+     * Get the message envelope.
      */
-    public function build()
+    public function envelope(): Envelope
     {
-        return $this->from($this->data['Email'])->view('emails.message');
+        return new Envelope(
+            from: new Address($this->data['Email']),
+        );
+    }
+
+    /**
+     * Get the message content definition.
+     */
+    public function content(): Content
+    {
+        return new Content(
+            view: 'emails.message',
+        );
     }
 }

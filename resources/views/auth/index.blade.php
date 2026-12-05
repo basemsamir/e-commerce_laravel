@@ -54,10 +54,11 @@
 					@if($errors->has('name') || $errors->has('password'))
 						<span style="color:red">* {{$errors->first('name')}}</span>
 					@endif
-				  <input type="text" name="name" placeholder="Username" required=" ">
+				  <input type="text" name="name" placeholder="Username or Email" value="{{ old('name') }}" required=" ">
 				  <input type="password" name="password" placeholder="Password" required=" ">
 					<input type="hidden" name="login" value="">
 				  <input type="submit" value="Login">
+				  <p style="margin-top:15px;text-align:center"><a href="{{ route('password.request') }}">Forgot your password?</a></p>
 				</form>
 		  </div>
 			@elseif(old('login') || 1==1)
@@ -69,10 +70,11 @@
 					@if($errors->has('name') || $errors->has('password'))
 						<span style="color:red">* {{$errors->first('name')}}</span>
 					@endif
-				  <input type="text" name="name" placeholder="Username" required=" ">
+				  <input type="text" name="name" placeholder="Username or Email" value="{{ old('name') }}" required=" ">
 				  <input type="password" name="password" placeholder="Password" required=" ">
 					<input type="hidden" name="login" value="">
 				  <input type="submit" value="Login">
+				  <p style="margin-top:15px;text-align:center"><a href="{{ route('password.request') }}">Forgot your password?</a></p>
 				</form>
 		  </div>
 			<div class="form">

@@ -3,14 +3,12 @@
 namespace App;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class HotProduct extends Model
 {
-    //
-
-    public function product()
+    public function product(): BelongsTo
     {
-      # code...
-      return $this->belongsTo('App\Product');
+        return $this->belongsTo(Product::class);
     }
 }

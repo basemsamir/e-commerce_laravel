@@ -2,39 +2,49 @@
 
 namespace App;
 
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Product extends Model
 {
-    //
-
-
-    public function getDiscountPriceAttribute($value)
+    /**
+     * Format the discount price with two decimals.
+     */
+    protected function discountPrice(): Attribute
     {
-      # code...
-      return number_format($value,2);
-    }
-    public function getOriginalPriceAttribute($value)
-    {
-      # code...
-      return number_format($value,2);
+        return Attribute::make(
+            get: fn ($value) => number_format($value, 2),
+        );
     }
 
-    // Search based on name //
-    public function scopeSearch_Title($query,$title)
+    /**
+     * Format the original price with two decimals.
+     */
+    protected function originalPrice(): Attribute
     {
-      # code...
-      return $query->where('title','like',"%$title%");
+        return Attribute::make(
+            get: fn ($value) => number_format($value, 2),
+        );
     }
+
+    /**
+     * Search based on title.
+     */
+    public function scopeSearch_Title($query, $title)
+    {
+        return $query->where('title', 'like', "%$title%");
+    }
+
     /* Category relationship */
-    public function category()
+    public function category(): BelongsTo
     {
-      # code...
-      return $this->belongsTo('App\Category');
+        return $this->belongsTo(Category::class);
     }
-    public function hot_products()
+
+    public function hot_products(): HasMany
     {
-      # code...
-      return $this->hasMany('App\HotProduct');
+        return $this->hasMany(HotProduct::class);
     }
 }
