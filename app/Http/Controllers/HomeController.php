@@ -27,7 +27,8 @@ class HomeController extends Controller
     public function index()
     {
       # code...
-       $hot_products = HotProduct::with('product')->get();
+       // Skip hot products whose product no longer exists.
+       $hot_products = HotProduct::with('product')->whereHas('product')->get();
        $categories=$this->category->getSubCategories(6);
        return view('index',compact('hot_products','categories'));
     }
